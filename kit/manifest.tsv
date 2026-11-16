@@ -1,0 +1,4 @@
+# kind	target	url	sha256 (empty = record on first download)
+runner	runner/llama-b12438-bin-win-cpu-x64.zip	https://github.com/ggml-org/llama.cpp/releases/download/b12438/llama-b12438-bin-win-cpu-x64.zip	
+model	models/Qwen3.5-4B-Q4_K_M.gguf	https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf	
+model	models/Qwen3.5-4B-Q8_0.gguf	https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q8_0.gguf	

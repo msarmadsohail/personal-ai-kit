@@ -1,0 +1,8 @@
+runner/
+models/
+results/
+_downloads/
+__pycache__/
+*.pyc
+.env
+memory/

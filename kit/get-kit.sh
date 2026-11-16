@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Downloads every part of the kit listed in kit/manifest.tsv and records or verifies its SHA-256.
+# Rerunnable: a file that exists and matches its recorded checksum is skipped.
+cd "$(dirname "$0")/.." || exit 1
+SUMS=kit/checksums.sha256; touch $SUMS
+grep -v '^#' kit/manifest.tsv | while IFS=$'\t' read -r kind target url want; do
+  [ -z "$target" ] && continue
+  mkdir -p "$(dirname "$target")"
+  have=$(grep " $target\$" $SUMS | cut -d' ' -f1)
+  if [ -f "$target" ] && [ -n "$have" ] && [ "$(sha256sum "$target" | cut -d' ' -f1)" = "$have" ]; then echo "OK (cached)  $target"; continue; fi
+  echo "GET  $target"; curl -sSL --fail -C - -o "$target" "$url" || { echo "FAILED $target"; continue; }
+  got=$(sha256sum "$target" | cut -d' ' -f1)
+  if [ -n "$have" ] && [ "$got" != "$have" ]; then echo "CHECKSUM MISMATCH $target"; continue; fi
+  [ -z "$have" ] && echo "$got  $target" >> $SUMS
+  echo "OK   $target  $got  $(du -h "$target" | cut -f1)"
+done
+if [ ! -f runner/llama-server.exe ]; then z=$(ls runner/*.zip 2>/dev/null | head -1); [ -n "$z" ] && unzip -q -o "$z" -d runner && echo "unpacked runner"; fi
+find runner -name 'llama-server.exe' | head -1
