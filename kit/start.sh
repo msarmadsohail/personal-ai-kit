@@ -18,7 +18,7 @@ online() { curl -s -m 6 -o /dev/null "$1"; }
 pick() {
   if [ "$MODE" != local ]; then
     if [ -n "$PAI_REMOTE_URL" ] && online "$PAI_REMOTE_URL/models"; then echo own; return; fi
-    if [ -n "$OPENROUTER_API_KEY" ] && online https://openrouter.ai/api/v1/models; then echo openrouter; return; fi
+    if [ -n "$OPENROUTER_API_KEY" ] && [ "$(curl -s -m 8 -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $OPENROUTER_API_KEY" https://openrouter.ai/api/v1/auth/key)" = 200 ]; then echo openrouter; return; fi
     [ "$MODE" = remote ] && { echo none; return; }
   fi
   echo local
