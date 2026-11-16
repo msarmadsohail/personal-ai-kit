@@ -8,3 +8,4 @@ __pycache__/
 memory/
 node_modules/
 agent/sandbox/
+workspace/

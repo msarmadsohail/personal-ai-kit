@@ -5,6 +5,7 @@ tools:
   todowrite: false
   todoread: false
   task: false
+  skill: false
   glob: false
   grep: false
   list: false

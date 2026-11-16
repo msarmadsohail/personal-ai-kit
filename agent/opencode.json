@@ -4,10 +4,38 @@
     "local": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Local llama.cpp",
-      "options": { "baseURL": "http://127.0.0.1:8089/v1", "apiKey": "local" },
-      "models": { "qwen3.5-9b": { "name": "Qwen3.5 9B (local)", "limit": { "context": 32768, "output": 4096 } } }
+      "options": {
+        "baseURL": "http://127.0.0.1:8089/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "qwen3.5-9b": {
+          "name": "Qwen3.5 9B (local)",
+          "limit": {
+            "context": 32768,
+            "output": 4096
+          }
+        }
+      }
+    },
+    "own": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Own hosted session",
+      "options": {
+        "baseURL": "{env:PAI_REMOTE_URL}",
+        "apiKey": "{env:PAI_REMOTE_KEY}"
+      },
+      "models": {
+        "default": {
+          "name": "Own hosted model"
+        }
+      }
     }
   },
   "model": "local/qwen3.5-9b",
-  "permission": { "edit": "allow", "bash": "allow" }
+  "permission": {
+    "edit": "allow",
+    "bash": "ask",
+    "webfetch": "allow"
+  }
 }

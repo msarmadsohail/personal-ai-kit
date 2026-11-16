@@ -4,7 +4,7 @@
 cd "$(dirname "$0")/.." || exit 1
 MODEL=$1; LABEL=${2:-suite}; PORT=8089; SB=agent/sandbox; OC="$PWD/agent/node_modules/.bin/opencode"
 SERVER=$(find runner -name 'llama-server.exe' | head -1)
-rm -rf $SB; mkdir -p $SB results; cp agent/opencode.json $SB/; cp -r agent/.opencode $SB/ 2>/dev/null
+rm -rf $SB; mkdir -p $SB results; cp agent/opencode.json $SB/; cp -r agent/.opencode $SB/ 2>/dev/null; sed -i "s/\"bash\": \"ask\"/\"bash\": \"allow\"/" $SB/opencode.json
 cat > $SB/calc.py <<'PY'
 def total(prices, tax_rate):
     subtotal = 0
