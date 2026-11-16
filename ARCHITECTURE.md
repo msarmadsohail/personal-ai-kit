@@ -81,11 +81,37 @@ Reading the answers: the 4B understands Urdu but writes it badly (wrong day of t
 
 With short instructions both models patched the file with shell commands instead of the edit tool, and the 4B needed four attempts.
 
+**Agent, four tasks in a row** (9B, short-instruction agent, skill tool off, machine at 100% load when it started):
+
+| Task | Result | Time |
+|---|---|---|
+| Fix the bug and run the program | passed | hit the 15-minute limit after the fix was made |
+| Write a three-bullet notes file and a two-assert test file, run the test | passed | 710 s, 15 tool steps |
+| Fetch a web page and save its heading | passed | 48 s |
+| Roman Urdu request: add a function and check its answer | failed | hit the 15-minute limit after 19 tool steps |
+
+An earlier attempt at the same four tasks passed only the web task: the model kept loading unrelated skills (OpenCode also reads the Claude skills folder in the user profile), each of which put more than 5,000 tokens into its context. Turning the skill tool off for the local agent fixed that.
+
+**Memory across two sessions** (remote tier, Kimi K3.1 Pro through OpenRouter, both requests in Roman Urdu):
+
+| Session | What happened | Time |
+|---|---|---|
+| 1: "remember that I like short answers and often write in Roman Urdu" | wrote one note file, added one line to the index, confirmed in Roman Urdu | 185 s |
+| 2: "what kind of answers do I like? check memory" | read the index and the note, answered correctly in Roman Urdu | 29 s |
+
+Memory has not been tested on the local tier.
+
+## Two faults found and fixed while testing
+
+- **One-shot mode waited for input that never came.** `opencode run` reads its standard input when that is not a terminal, and stalled before creating a session. The start script now closes standard input in one-shot mode.
+- **OpenCode kept its database, logs and settings in the user profile**, outside the kit. `kit/env.sh` now points all four of its state folders into `agent/state/`, so the kit is self-contained.
+
 ## Known limits
 
 - The local tier is for short tasks. Long multi-step work and several agents at once are not realistic on a processor with a small model.
 - Speed has not been measured on an idle machine.
-- Web search (as opposed to fetching a known page) has no free source wired in yet.
+- Web search (as opposed to fetching a known page) has no free source wired in yet. Fetching a known page works on the local tier.
+- It is not confirmed that OpenCode has stopped reading the Claude skills folder in the user profile; the setting meant to stop it has not been verified.
 - The own-session tier is designed but not built or tested. Whether Kaggle's terms allow it has not been checked.
 - Speech is not started.
 - The remote and own-session tiers can be withdrawn by their providers at any time. Only the local tier and the memory are permanent.
