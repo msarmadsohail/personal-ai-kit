@@ -10,3 +10,4 @@ node_modules/
 agent/sandbox/
 workspace/
 agent/state/
+kit/offline/*.tgz

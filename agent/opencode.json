@@ -37,7 +37,8 @@
     "edit": "allow",
     "bash": {
       "*": "ask",
-      "python *search.py*": "allow"
+      "python *search.py*": "allow",
+      "python *remember.py*": "allow"
     },
     "webfetch": "allow",
     "external_directory": "allow"

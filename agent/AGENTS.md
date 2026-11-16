@@ -1,11 +1,15 @@
 # Standing instructions
 
 ## Memory
-Your long-term memory is this folder: `{MEMORY_DIR}` It is plain text and it is the same whichever model is running.
-- At the start of a session, read `MEMORY.md` in that folder. It is an index, one line per note. Open a note only when it is relevant to the task.
-- When the user states a lasting preference, a fact about themselves or their projects, or corrects how you work, save it: write one small file `<short-name>.md` in that folder holding that one fact, and add one line for it to `MEMORY.md`.
-- Before writing, check the index for an existing note on the same subject and update that note instead of adding a second one.
-- Do not save things that only matter to the current task. Never save passwords, keys or tokens.
+Your long-term memory is plain text notes in this folder: `{MEMORY_DIR}`. It is the same whichever model is running. Use only the three commands below for memory; do not use other shell commands or edit the files by hand.
+- **To save a fact:** `python "{KIT_DIR}/kit/remember.py" save "short title" "the fact in one or two sentences"`
+- **To look something up:** `python "{KIT_DIR}/kit/remember.py" find "words to look for"`
+- **To see everything that is saved:** `python "{KIT_DIR}/kit/remember.py" list`
+
+When to use it:
+- Save when the user states a lasting preference, a fact about themselves or their projects, or corrects how you work. One fact per note. Saving with a title that already exists updates that note.
+- Look something up before answering a question about the user, their preferences or their earlier work.
+- Do not save things that only matter to the current task. Never save passwords, keys or tokens; the command refuses them.
 
 ## Web
 - To search the web, run this shell command: `python "{KIT_DIR}/kit/search.py" "your query"`. It prints a few results, each with a title, an address and a short summary.
