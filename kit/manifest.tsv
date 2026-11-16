@@ -1,4 +1,5 @@
-# kind	target	url	sha256 (empty = record on first download)
-runner	runner/llama-b12438-bin-win-cpu-x64.zip	https://github.com/ggml-org/llama.cpp/releases/download/b12438/llama-b12438-bin-win-cpu-x64.zip	
-model	models/Qwen3.5-4B-Q4_K_M.gguf	https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf	
-model	models/Qwen3.5-4B-Q8_0.gguf	https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q8_0.gguf	
+# kind	target	url	sha256 (the publisher's checksum where one exists; a download that does not match is rejected)
+runner	runner/llama-b12438-bin-win-cpu-x64.zip	https://github.com/ggml-org/llama.cpp/releases/download/b12438/llama-b12438-bin-win-cpu-x64.zip	ac5ca5a91320c1ad0d4b8db71c3f3dd67c436de2c3d17528225bbb18364f79d1
+model	models/Qwen3.5-4B-Q4_K_M.gguf	https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf	00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4
+model	models/Qwen3.5-4B-Q8_0.gguf	https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q8_0.gguf	10cc391b403021dd11c614679d2fd92f611c3681d29e29651b717316965d61e1
+model	models/Qwen3.5-9B-Q4_K_M.gguf	https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q4_K_M.gguf	03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8

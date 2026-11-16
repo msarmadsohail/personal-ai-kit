@@ -6,10 +6,12 @@ SUMS=kit/checksums.sha256; touch $SUMS
 grep -v '^#' kit/manifest.tsv | while IFS=$'\t' read -r kind target url want; do
   [ -z "$target" ] && continue
   mkdir -p "$(dirname "$target")"
-  have=$(grep " $target\$" $SUMS | cut -d' ' -f1)
+  have=$(grep " $target\$" $SUMS | cut -d' ' -f1); [ -z "$have" ] && have=$want
   if [ -f "$target" ] && [ -n "$have" ] && [ "$(sha256sum "$target" | cut -d' ' -f1)" = "$have" ]; then echo "OK (cached)  $target"; continue; fi
   echo "GET  $target"; curl -sSL --fail -C - -o "$target" "$url" || { echo "FAILED $target"; continue; }
   got=$(sha256sum "$target" | cut -d' ' -f1)
+  # The manifest checksum is the authority. A partial download fails here and is resumed on the next run.
+  if [ -n "$want" ] && [ "$got" != "$want" ]; then echo "CHECKSUM MISMATCH $target (incomplete or corrupt; run again to resume)"; continue; fi
   if [ -n "$have" ] && [ "$got" != "$have" ]; then echo "CHECKSUM MISMATCH $target"; continue; fi
   [ -z "$have" ] && echo "$got  $target" >> $SUMS
   echo "OK   $target  $got  $(du -h "$target" | cut -f1)"
