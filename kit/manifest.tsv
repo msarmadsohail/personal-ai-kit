@@ -3,3 +3,7 @@ runner	runner/llama-b12438-bin-win-cpu-x64.zip	https://github.com/ggml-org/llama
 model	models/Qwen3.5-4B-Q4_K_M.gguf	https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf	00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4
 model	models/Qwen3.5-4B-Q8_0.gguf	https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q8_0.gguf	10cc391b403021dd11c614679d2fd92f611c3681d29e29651b717316965d61e1
 model	models/Qwen3.5-9B-Q4_K_M.gguf	https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-Q4_K_M.gguf	03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8
+speech	speech/whisper-b5454-bin-x64.zip	https://github.com/ggml-org/whisper.cpp/releases/download/b5454/whisper-bin-x64.zip	
+speech-model	speech/models/ggml-small.bin	https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin	1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b
+speech-model	speech/models/ggml-large-v3-turbo-q5_0.bin	https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin	394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2
+speech-model	speech/models/ggml-large-v3-q5_0.bin	https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-q5_0.bin	d75795ecff3f83b5faa89d1900604ad8c780abd5739fae406de19f23ecd98ad1

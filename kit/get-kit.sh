@@ -17,4 +17,5 @@ grep -v '^#' kit/manifest.tsv | while IFS=$'\t' read -r kind target url want; do
   echo "OK   $target  $got  $(du -h "$target" | cut -f1)"
 done
 if [ ! -f runner/llama-server.exe ]; then z=$(ls runner/*.zip 2>/dev/null | head -1); [ -n "$z" ] && unzip -q -o "$z" -d runner && echo "unpacked runner"; fi
-find runner -name 'llama-server.exe' | head -1
+if [ -z "$(find speech -name 'whisper-cli.exe' 2>/dev/null | head -1)" ]; then z=$(ls speech/whisper-*.zip 2>/dev/null | head -1); [ -n "$z" ] && unzip -q -o "$z" -d speech/bin && echo "unpacked speech program"; fi
+find runner -name 'llama-server.exe' | head -1; find speech -name 'whisper-cli.exe' 2>/dev/null | head -1
