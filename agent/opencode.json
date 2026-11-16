@@ -35,7 +35,10 @@
   "model": "local/qwen3.5-9b",
   "permission": {
     "edit": "allow",
-    "bash": "ask",
+    "bash": {
+      "*": "ask",
+      "python *search.py*": "allow"
+    },
     "webfetch": "allow",
     "external_directory": "allow"
   }

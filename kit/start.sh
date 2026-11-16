@@ -14,7 +14,7 @@ KIT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$KIT" || exit 1
 MODE=${1:-auto}; shift 2>/dev/null; PROMPT="$*"
 OC="$KIT/agent/node_modules/.bin/opencode"; PORT=8089
 WORK=${PAI_WORKDIR:-$KIT/workspace}; export MEMORY_DIR="$KIT/memory"
-mkdir -p "$WORK"; cp -n agent/opencode.json "$WORK/" 2>/dev/null; MEMW=$(cygpath -m "$MEMORY_DIR" 2>/dev/null || echo "$MEMORY_DIR"); sed "s#{MEMORY_DIR}#$MEMW#g" agent/AGENTS.md > "$WORK/AGENTS.md"; cp -rn agent/.opencode "$WORK/" 2>/dev/null
+mkdir -p "$WORK"; cp -n agent/opencode.json "$WORK/" 2>/dev/null; MEMW=$(cygpath -m "$MEMORY_DIR" 2>/dev/null || echo "$MEMORY_DIR"); sed -e "s#{MEMORY_DIR}#$MEMW#g" -e "s#{KIT_DIR}#$KIT_W#g" agent/AGENTS.md > "$WORK/AGENTS.md"; cp agent/opencode.json "$WORK/opencode.json"; cp -rn agent/.opencode "$WORK/" 2>/dev/null
 online() { curl -s -m 6 -o /dev/null "$1"; }
 pick() {
   if [ "$MODE" != local ]; then
