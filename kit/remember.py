@@ -24,7 +24,11 @@ SECRET = re.compile(r"(sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_|hf
 
 def slug(title):
     s = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
-    return s[:60] or "note"
+    if len(s) >= 3:
+        return s[:60]
+    # A title with no Latin letters (Urdu script, for example) gets a stable name from its own text.
+    import hashlib
+    return "note-" + hashlib.sha1(title.encode("utf-8")).hexdigest()[:10]
 
 
 def read(path):

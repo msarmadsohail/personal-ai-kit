@@ -9,11 +9,13 @@
 #   PAI_REMOTE_URL     an OpenAI-style address of your own (a Kaggle or Hugging Face session); used before OpenRouter
 #   PAI_LOCAL_MODEL    model file under models/ (default: Qwen3.5-9B-Q4_K_M.gguf)
 #   PAI_WORKDIR        folder the agent works in (default: ./workspace)
+#   PAI_MEMORY_DIR     memory folder (default: ./memory)
+#   PAI_STATE_DIR      where the agent program keeps its own state (default: ./agent/state)
 KIT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$KIT" || exit 1
 . "$KIT/kit/env.sh"
 MODE=${1:-auto}; shift 2>/dev/null; PROMPT="$*"
 OC="$KIT/agent/node_modules/.bin/opencode"; PORT=8089
-WORK=${PAI_WORKDIR:-$KIT/workspace}; export MEMORY_DIR="$KIT/memory"
+WORK=${PAI_WORKDIR:-$KIT/workspace}; export MEMORY_DIR="${PAI_MEMORY_DIR:-$KIT/memory}"
 mkdir -p "$WORK"; cp -n agent/opencode.json "$WORK/" 2>/dev/null; MEMW=$(cygpath -m "$MEMORY_DIR" 2>/dev/null || echo "$MEMORY_DIR"); sed -e "s#{MEMORY_DIR}#$MEMW#g" -e "s#{KIT_DIR}#$KIT_W#g" agent/AGENTS.md > "$WORK/AGENTS.md"; cp agent/opencode.json "$WORK/opencode.json"; cp -rn agent/.opencode "$WORK/" 2>/dev/null
 online() { curl -s -m 6 -o /dev/null "$1"; }
 pick() {
