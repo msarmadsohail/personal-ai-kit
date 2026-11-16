@@ -2,6 +2,7 @@
 # Multi-step agent test: OpenCode driving a local model must read a file, fix a bug and run the program.
 #   bash tests/agent-bench.sh models/Qwen3.5-9B-Q4_K_M.gguf
 cd "$(dirname "$0")/.." || exit 1
+KIT="$PWD"; . "$KIT/kit/env.sh"
 MODEL=$1; PORT=8089; SB=agent/sandbox; OC="$PWD/agent/node_modules/.bin/opencode"
 SERVER=$(find runner -name 'llama-server.exe' | head -1)
 rm -rf $SB; mkdir -p $SB results; cp agent/opencode.json $SB/opencode.json; cp -r agent/.opencode $SB/ 2>/dev/null; sed -i "s/\"bash\": \"ask\"/\"bash\": \"allow\"/" $SB/opencode.json

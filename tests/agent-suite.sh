@@ -2,6 +2,7 @@
 # Four agent tasks in a row on one running model: fix a bug, write files and a test, read a web page, a Roman Urdu request.
 #   AGENT=lite bash tests/agent-suite.sh models/Qwen3.5-9B-Q4_K_M.gguf label
 cd "$(dirname "$0")/.." || exit 1
+KIT="$PWD"; . "$KIT/kit/env.sh"
 MODEL=$1; LABEL=${2:-suite}; PORT=8089; SB=agent/sandbox; OC="$PWD/agent/node_modules/.bin/opencode"
 SERVER=$(find runner -name 'llama-server.exe' | head -1)
 rm -rf $SB; mkdir -p $SB results; cp agent/opencode.json $SB/; cp -r agent/.opencode $SB/ 2>/dev/null; sed -i "s/\"bash\": \"ask\"/\"bash\": \"allow\"/" $SB/opencode.json
@@ -18,7 +19,7 @@ PY
 "$SERVER" -m "$MODEL" --port $PORT --host 127.0.0.1 -c 32768 -t 12 --jinja --reasoning-budget 0 > results/suite.$LABEL.server.log 2>&1 &
 PID=$!
 for i in $(seq 1 120); do curl -s "http://127.0.0.1:$PORT/health" | grep -q '"ok"' && break; sleep 2; done
-ask() { n=$1; shift; t0=$(date +%s); ( cd $SB && timeout 900 "$OC" run ${AGENT:+--agent $AGENT} -m local/qwen3.5-9b "$1" ) > results/suite.$LABEL.$n.log 2>&1; echo "task $n: exit $?, $(( $(date +%s)-t0 )) s, tool steps $(grep -cE '^\S*(\$|→|←) ' results/suite.$LABEL.$n.log)"; }
+ask() { n=$1; shift; t0=$(date +%s); ( cd $SB && timeout 900 "$OC" run ${AGENT:+--agent $AGENT} -m local/qwen3.5-9b "$1" < /dev/null ) > results/suite.$LABEL.$n.log 2>&1; echo "task $n: exit $?, $(( $(date +%s)-t0 )) s, tool steps $(grep -cE '^\S*(\$|→|←) ' results/suite.$LABEL.$n.log)"; }
 verdict() { if eval "$2" >/dev/null 2>&1; then echo "  PASS  $1"; else echo "  FAIL  $1"; fi; }
 ask fix "The file calc.py should print 42 when run with python, but it has a bug. Read the file, fix the bug, then run 'python calc.py' to confirm it prints 42."
 verdict "calc.py prints 42" "[ \"\$(cd $SB && python calc.py)\" = 42 ]"

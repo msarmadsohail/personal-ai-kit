@@ -9,3 +9,4 @@ memory/
 node_modules/
 agent/sandbox/
 workspace/
+agent/state/
