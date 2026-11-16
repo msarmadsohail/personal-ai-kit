@@ -6,3 +6,5 @@ __pycache__/
 *.pyc
 .env
 memory/
+node_modules/
+agent/sandbox/
