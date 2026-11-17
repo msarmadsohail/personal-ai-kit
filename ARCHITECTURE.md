@@ -34,7 +34,9 @@ One command, `bash kit/start.sh`, picks the best tier that is reachable. The age
 | Kit list | every download with its checksum | `kit/manifest.tsv` | yes |
 | Download and verify | rejects a file that does not match its checksum | `kit/get-kit.sh` | yes |
 | Start and stop | tier selection | `kit/start.sh`, `kit/stop.sh` | yes |
-| Memory | index plus one small note per fact | `memory/` (its own private repository) | separately |
+| Memory | index plus one small note per fact, written through `kit/remember.py` | `memory/` (its own private repository) | separately |
+| Web search | keyless results page reader | `kit/search.py` | yes |
+| Offline copies of the agent program | npm tarballs for Windows and Linux | `kit/offline/` | no |
 | Working folder | where the agent acts | `workspace/` | no |
 | Tests | 17 model tasks, agent tasks | `tests/` | yes |
 
@@ -99,7 +101,19 @@ An earlier attempt at the same four tasks passed only the web task: the model ke
 | 1: "remember that I like short answers and often write in Roman Urdu" | wrote one note file, added one line to the index, confirmed in Roman Urdu | 185 s |
 | 2: "what kind of answers do I like? check memory" | read the index and the note, answered correctly in Roman Urdu | 29 s |
 
-Memory has not been tested on the local tier.
+
+**Offline drill** (`tests/offline-drill.sh`): every outside address sent to a dead proxy, the remote key removed, a brand-new working folder and a throwaway memory folder, local 9B model.
+
+| Starting point | Save a fact to memory | Recall it in a second session |
+|---|---|---|
+| The kit's existing agent state | saved, 369 s | correct, 285 s |
+| Empty agent state, as on a machine that never ran it | saved, 746 s | correct, 203 s |
+
+In the empty-state run the agent program logged that it could not fetch its online model catalogue, and carried on. The search command reported that it had no connection. This simulates being offline for programs that honour proxy settings; the machine itself was not disconnected.
+
+**Memory on the local tier.** A first attempt failed: the 9B model tried shell commands instead of the file tools to reach the notes, and those were blocked. Memory now goes through one command (`kit/remember.py`), and the drill above is the retest.
+
+**Web search on the local tier** (9B, machine at 100% load): asked for the newest stable ngspice, it ran the search command, fetched one page and answered with the version and the page address, in 422 s.
 
 ## Two faults found and fixed while testing
 
