@@ -8,7 +8,11 @@ grep -v '^#' kit/manifest.tsv | while IFS=$'\t' read -r kind target url want; do
   mkdir -p "$(dirname "$target")"
   have=$(grep " $target\$" $SUMS | cut -d' ' -f1); [ -z "$have" ] && have=$want
   if [ -f "$target" ] && [ -n "$have" ] && [ "$(sha256sum "$target" | cut -d' ' -f1)" = "$have" ]; then echo "OK (cached)  $target"; continue; fi
-  echo "GET  $target"; curl -sSL --fail -C - -o "$target" "$url" || { echo "FAILED $target"; continue; }
+  echo "GET  $target"
+  # Try the owner's own Hugging Face copy first (set PAI_HF_REPO), then the original source.
+  ok=""
+  if [ -n "$PAI_HF_REPO" ]; then curl -sSL --fail -C - ${HF_TOKEN:+-H "Authorization: Bearer $HF_TOKEN"} -o "$target" "https://huggingface.co/$PAI_HF_REPO/resolve/main/$target" && ok=1; fi
+  [ -z "$ok" ] && { curl -sSL --fail -C - -o "$target" "$url" || { echo "FAILED $target"; continue; }; }
   got=$(sha256sum "$target" | cut -d' ' -f1)
   # The manifest checksum is the authority. A partial download fails here and is resumed on the next run.
   if [ -n "$want" ] && [ "$got" != "$want" ]; then echo "CHECKSUM MISMATCH $target (incomplete or corrupt; run again to resume)"; continue; fi

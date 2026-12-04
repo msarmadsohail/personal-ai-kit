@@ -12,3 +12,4 @@ workspace/
 agent/state/
 kit/offline/*.tgz
 speech/
+.venv-hf/
