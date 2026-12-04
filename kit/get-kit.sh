@@ -2,6 +2,7 @@
 # Downloads every part of the kit listed in kit/manifest.tsv and records or verifies its SHA-256.
 # Rerunnable: a file that exists and matches its recorded checksum is skipped.
 cd "$(dirname "$0")/.." || exit 1
+PAI_HF_REPO=${PAI_HF_REPO-msarmadsohail/personal-ai-kit-models}   # your own copy, tried first; set it to empty to skip
 SUMS=kit/checksums.sha256; touch $SUMS
 grep -v '^#' kit/manifest.tsv | while IFS=$'\t' read -r kind target url want; do
   [ -z "$target" ] && continue

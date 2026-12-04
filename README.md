@@ -63,7 +63,8 @@ The point of the kit is that a copy of this folder is enough.
 
 - **To store it:** copy the whole folder, including `models/`, `runner/`, `speech/`, `agent/node_modules/`, `agent/state/` and `kit/offline/`, to a disk formatted as exFAT (one model file is larger than 4 GB). Keep three copies in two kinds of place.
 - **To check a copy:** `bash kit/get-kit.sh` re-verifies every file against the manifest without downloading what is already correct.
-- **To rebuild from nothing while the internet still works:** clone this repository and run the two set-up commands above.
+- **Online copies:** the code is on GitHub (`msarmadsohail/personal-ai-kit`), the memory notes in a private GitHub repository, and every large file (models, runner, speech program, offline agent copies, about 15 GB) on Hugging Face at `msarmadsohail/personal-ai-kit-models`. That repository is public on purpose: it holds only open-source files, and restoring needs no login. `bash kit/backup.sh` refreshes all three.
+- **To rebuild from nothing:** clone this repository and run the two set-up commands above. `kit/get-kit.sh` downloads from your own Hugging Face copy first and falls back to the original sources, checking every file against its checksum either way.
 - **Installable copies of the agent program** for Windows and Linux are kept in `kit/offline/`, in case the package registry is not available.
 
 ## Tests
